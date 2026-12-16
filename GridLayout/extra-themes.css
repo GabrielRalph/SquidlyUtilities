@@ -1,0 +1,209 @@
+
+.grid-icon[color-theme="lightRed"] {
+    --main: hsl(0, 100%, 89%);
+    --tab: hsl(0, 56%, 64%);
+    --text: black;
+    --main-hover: hsl(0, 95%, 71.2%);
+    --tab-hover: hsl(0, 53.199999999999996%, 51.2%);
+    --main-active: hsl(0, 100%, 57.85%);
+    --tab-active: hsl(0, 58.800000000000004%, 41.6%);
+    --outline: hsl(0, 67.2%, 38.4%);
+    --icon-color: hsl(0, 100%, 26.7%);
+    --icon-color-hover: hsl(0, 100%, 13.35%);
+}
+
+.grid-icon[color-theme="darkRed"] {
+    --main: hsl(0, 70%, 38%);
+    --tab: hsl(0, 56%, 28%);
+    --icon-color: hsl(0, 5%, 96%);
+    --icon-color-hover: white;
+    --text: white;
+    --main-hover: hsl(0, 66.5%, 30.400000000000002%);
+    --tab-hover: hsl(0, 53.199999999999996%, 22.400000000000002%);
+    --main-active: hsl(0, 73.5%, 24.7%);
+    --tab-active: hsl(0, 58.800000000000004%, 18.2%);
+    --outline: hsl(0, 67.2%, 16.8%);
+}
+
+.grid-icon[color-theme="lightOrange"] {
+    --main: hsl(30, 100%, 85%);
+    --tab: hsl(30, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(30, 95%, 68%);
+    --tab-hover: hsl(30, 66.5%, 44%);
+    --main-active: hsl(30, 100%, 55.25%);
+    --tab-active: hsl(30, 73.5%, 35.75%);
+    --outline: hsl(30, 84%, 33%);
+    --icon-color: hsl(30, 100%, 25.5%);
+    --icon-color-hover: hsl(30, 100%, 12.75%);
+}
+
+.grid-icon[color-theme="darkOrange"] {
+    --main: hsl(30, 80%, 45%);
+    --tab: hsl(30, 70%, 35%);
+    --text: white;
+    --main-hover: hsl(30, 76%, 36%);
+    --tab-hover: hsl(30, 66.5%, 28%);
+    --main-active: hsl(30, 84%, 29.25%);
+    --tab-active: hsl(30, 73.5%, 22.75%);
+    --outline: hsl(30, 84%, 21%);
+    --icon-color: hsl(30, 80%, 13.5%);
+    --icon-color-hover: hsl(30, 80%, 6.75%);
+}
+
+.grid-icon[color-theme="lightGold"] {
+    --main: hsl(42, 100%, 81%);
+    --tab: hsl(42, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(42, 95%, 64.8%);
+    --tab-hover: hsl(42, 66.5%, 44%);
+    --main-active: hsl(42, 100%, 52.65%);
+    --tab-active: hsl(42, 73.5%, 35.75%);
+    --outline: hsl(42, 84%, 33%);
+    --icon-color: hsl(42, 100%, 24.3%);
+    --icon-color-hover: hsl(42, 100%, 12.15%);
+}
+
+.grid-icon[color-theme="darkGold"] {
+    --main: hsl(42, 75%, 48%);
+    --tab: hsl(42, 70%, 38%);
+    --text: white;
+    --main-hover: hsl(42, 71.25%, 38.400000000000006%);
+    --tab-hover: hsl(42, 66.5%, 30.400000000000002%);
+    --main-active: hsl(42, 78.75%, 31.200000000000003%);
+    --tab-active: hsl(42, 73.5%, 24.7%);
+    --outline: hsl(42, 84%, 22.8%);
+    --icon-color: hsl(42, 75%, 14.399999999999999%);
+    --icon-color-hover: hsl(42, 75%, 7.199999999999999%);
+}
+
+.grid-icon[color-theme="lightGreen"] {
+    --main: hsl(108, 100%, 83%);
+    --tab: hsl(108, 70%, 62%);
+    --text: black;
+    --main-hover: hsl(108, 95%, 66.4%);
+    --tab-hover: hsl(108, 66.5%, 49.6%);
+    --main-active: hsl(108, 100%, 53.95%);
+    --tab-active: hsl(108, 73.5%, 40.300000000000004%);
+    --outline: hsl(108, 84%, 37.199999999999996%);
+    --icon-color: hsl(108, 100%, 24.9%);
+    --icon-color-hover: hsl(108, 100%, 12.45%);
+}
+
+.grid-icon[color-theme="darkGreen"] {
+    --main: hsl(95, 50%, 40%);
+    --tab: hsl(95, 50%, 30%);
+    --text: white;
+    --main-hover: hsl(95, 47.5%, 32%);
+    --tab-hover: hsl(95, 47.5%, 24%);
+    --main-active: hsl(95, 52.5%, 26%);
+    --tab-active: hsl(95, 52.5%, 19.5%);
+    --outline: hsl(95, 60%, 18%);
+    --icon-color: hsl(95, 50%, 12%);
+    --icon-color-hover: hsl(95, 50%, 6%);
+}
+
+.grid-icon[color-theme="lightTeal"] {
+    --main: hsl(150, 100%, 85%);
+    --tab: hsl(150, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(150, 95%, 68%);
+    --tab-hover: hsl(150, 66.5%, 44%);
+    --main-active: hsl(150, 100%, 55.25%);
+    --tab-active: hsl(150, 73.5%, 35.75%);
+    --outline: hsl(150, 84%, 33%);
+    --icon-color: hsl(150, 100%, 25.5%);
+    --icon-color-hover: hsl(150, 100%, 12.75%);
+}
+
+.grid-icon[color-theme="darkTeal"] {
+    --main: hsl(150, 90%, 33%);
+    --tab: hsl(150, 90%, 23%);
+    --text: white;
+    --main-hover: hsl(150, 85.5%, 26.400000000000002%);
+    --tab-hover: hsl(150, 85.5%, 18.400000000000002%);
+    --main-active: hsl(150, 94.5%, 21.45%);
+    --tab-active: hsl(150, 94.5%, 14.950000000000001%);
+    --outline: hsl(150, 100%, 13.799999999999999%);
+    --icon-color: hsl(150, 90%, 9.9%);
+    --icon-color-hover: hsl(150, 90%, 4.95%);
+}
+
+.grid-icon[color-theme="lightBlue"] {
+    --main: hsl(190, 100%, 85%);
+    --tab: hsl(190, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(190, 95%, 68%);
+    --tab-hover: hsl(190, 66.5%, 44%);
+    --main-active: hsl(190, 100%, 55.25%);
+    --tab-active: hsl(190, 73.5%, 35.75%);
+    --outline: hsl(190, 84%, 33%);
+    --icon-color: hsl(190, 100%, 25.5%);
+    --icon-color-hover: hsl(190, 100%, 12.75%);
+}
+
+.grid-icon[color-theme="darkBlue"] {
+    --main: hsl(190, 85%, 33%);
+    --tab: hsl(190, 85%, 23%);
+    --text: white;
+    --main-hover: hsl(190, 80.75%, 26.400000000000002%);
+    --tab-hover: hsl(190, 80.75%, 18.400000000000002%);
+    --main-active: hsl(190, 89.25%, 21.45%);
+    --tab-active: hsl(190, 89.25%, 14.950000000000001%);
+    --outline: hsl(190, 100%, 13.799999999999999%);
+    --icon-color: hsl(190, 85%, 9.9%);
+    --icon-color-hover: hsl(190, 85%, 4.95%);
+}
+
+.grid-icon[color-theme="lightIndigo"] {
+    --main: hsl(220, 100%, 89%);
+    --tab: hsl(220, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(220, 95%, 71.2%);
+    --tab-hover: hsl(220, 66.5%, 44%);
+    --main-active: hsl(220, 100%, 57.85%);
+    --tab-active: hsl(220, 73.5%, 35.75%);
+    --outline: hsl(220, 84%, 33%);
+    --icon-color: hsl(220, 100%, 26.7%);
+    --icon-color-hover: hsl(220, 100%, 13.35%);
+}
+
+.grid-icon[color-theme="darkIndigo"] {
+    --main: hsl(220, 50%, 45%);
+    --tab: hsl(220, 50%, 35%);
+    --text: white;
+    --main-hover: hsl(220, 47.5%, 36%);
+    --tab-hover: hsl(220, 47.5%, 28%);
+    --main-active: hsl(220, 52.5%, 29.25%);
+    --tab-active: hsl(220, 52.5%, 22.75%);
+    --outline: hsl(220, 60%, 21%);
+    --icon-color: hsl(220, 50%, 13.5%);
+    --icon-color-hover: hsl(220, 50%, 6.75%);
+}
+
+.grid-icon[color-theme="lightPurple"] {
+    --main: hsl(270, 100%, 91%);
+    --tab: hsl(270, 70%, 55%);
+    --text: black;
+    --main-hover: hsl(270, 95%, 72.8%);
+    --tab-hover: hsl(270, 66.5%, 44%);
+    --main-active: hsl(270, 100%, 59.15%);
+    --tab-active: hsl(270, 73.5%, 35.75%);
+    --outline: hsl(270, 84%, 33%);
+    --icon-color: hsl(270, 100%, 27.3%);
+    --icon-color-hover: hsl(270, 100%, 13.65%);
+}
+
+.grid-icon[color-theme="darkPurple"] {
+    --main: hsl(270, 35%, 45%);
+    --tab: hsl(270, 35%, 35%);
+    --text: white;
+    --main-hover: hsl(270, 33.25%, 36%);
+    --tab-hover: hsl(270, 33.25%, 28%);
+    --main-active: hsl(270, 36.75%, 29.25%);
+    --tab-active: hsl(270, 36.75%, 22.75%);
+    --outline: hsl(270, 42%, 21%);
+    --icon-color: hsl(270, 35%, 13.5%);
+    --icon-color-hover: hsl(270, 35%, 6.75%);
+}
+

@@ -1,0 +1,131 @@
+.grid-icon[color-theme="action"] {
+    --main: hsl(11, 100%, 33%);
+    --main-hover: hsl(11, 100%, 23%);
+    --main-active: hsl(11, 96%, 18%);
+    --tab: hsl(11, 100%, 25%);
+    --tab-hover: hsl(11, 100%, 15%);
+    --tab-active: hsl(11, 92%, 9%);
+    --icon-color: hsl(0, 5%, 96%);
+    --icon-color-hover: white;
+    --text: white;
+    --outline: hsl(11, 100%, 15%);
+}
+
+.grid-icon[color-theme="white"] {
+    --main: hsl(0, 0%, 100%);
+    --main-hover: hsl(0, 0%, 90%);
+    --main-active: hsl(0, 0%, 80%);
+
+    --tab: hsl(0, 0%, 90%);
+    --tab-hover: hsl(0, 0%, 80%);
+    --tab-active: hsl(0, 0%, 70%);
+
+    --text: black;
+    --outline: hsl(0, 0%, 60%);
+    
+    --icon-color: hsl(0, 0%, 30%);
+    --icon-color-hover: hsl(0, 0%, 15%);
+}
+
+.grid-icon[color-theme="topic"] {
+    --main: hsl(35, 100%, 84%);
+    --tab: hsl(35, 63%, 56%);
+    --text: black;
+    --main-hover: hsl(35, 95%, 67.2%);
+    --tab-hover: hsl(35, 59.849999999999994%, 44.800000000000004%);
+    --main-active: hsl(35, 100%, 54.6%);
+    --tab-active: hsl(35, 66.15%, 36.4%);
+    --outline: hsl(35, 75.6%, 33.6%);
+    --icon-color: hsl(35, 100%, 25.2%);
+    --icon-color-hover: hsl(35, 100%, 12.6%);
+}
+
+.grid-icon[color-theme="normal"] {
+    --main: hsl(211, 100%, 83%);
+    --tab: hsl(211, 70%, 62%);
+    --text: black;
+    --main-hover: hsl(211, 95%, 66.4%);
+    --tab-hover: hsl(211, 66.5%, 49.6%);
+    --main-active: hsl(211, 100%, 53.95%);
+    --tab-active: hsl(211, 73.5%, 40.300000000000004%);
+    --outline: hsl(211, 84%, 37.199999999999996%);
+    --icon-color: hsl(211, 100%, 24.9%);
+    --icon-color-hover: hsl(211, 100%, 12.45%);
+}
+
+.grid-icon[color-theme="starter"] {
+    --main: hsl(102, 74%, 76%);
+    --tab: hsl(102, 70%, 61%);
+    --text: black;
+    --main-hover: hsl(102, 70.3%, 60.800000000000004%);
+    --tab-hover: hsl(102, 66.5%, 48.800000000000004%);
+    --main-active: hsl(102, 77.7%, 49.4%);
+    --tab-active: hsl(102, 73.5%, 39.65%);
+    --outline: hsl(102, 84%, 36.6%);
+    --icon-color: hsl(102, 74%, 22.8%);
+    --icon-color-hover: hsl(102, 74%, 11.4%);
+}
+
+.grid-icon[color-theme="noun"] {
+    --main: hsl(257, 100%, 89%);
+    --tab: hsl(257, 56%, 64%);
+    --text: black;
+    --main-hover: hsl(257, 95%, 71.2%);
+    --tab-hover: hsl(257, 53.199999999999996%, 51.2%);
+    --main-active: hsl(257, 100%, 57.85%);
+    --tab-active: hsl(257, 58.800000000000004%, 41.6%);
+    --outline: hsl(257, 67.2%, 38.4%);
+    --icon-color: hsl(257, 100%, 26.7%);
+    --icon-color-hover: hsl(257, 100%, 13.35%);
+}
+
+.grid-icon[color-theme="adjective"] {
+    --main: hsl(47, 100%, 79%);
+    --tab: hsl(47, 57%, 54%);
+    --text: black;
+    --main-hover: hsl(47, 95%, 63.2%);
+    --tab-hover: hsl(47, 54.15%, 43.2%);
+    --main-active: hsl(47, 100%, 51.35%);
+    --tab-active: hsl(47, 59.85%, 35.1%);
+    --outline: hsl(47, 68.39999999999999%, 32.4%);
+    --icon-color: hsl(47, 100%, 23.7%);
+    --icon-color-hover: hsl(47, 100%, 11.85%);
+}
+
+.grid-icon[color-theme="verb"] {
+    --main: hsl(353, 100%, 81%);
+    --tab: hsl(353, 68%, 66%);
+    --text: black;
+    --main-hover: hsl(353, 95%, 64.8%);
+    --tab-hover: hsl(353, 64.6%, 52.800000000000004%);
+    --main-active: hsl(353, 100%, 52.65%);
+    --tab-active: hsl(353, 71.4%, 42.9%);
+    --outline: hsl(353, 81.6%, 39.6%);
+    --icon-color: hsl(353, 100%, 24.3%);
+    --icon-color-hover: hsl(353, 100%, 12.15%);
+}
+
+.grid-icon[color-theme="emphasis"] {
+    --main: hsl(18, 77%, 50%);
+    --tab: hsl(18, 86%, 41%);
+    --text: white;
+    --icon-color: hsl(0, 5%, 96%);
+    --icon-color-hover: white;
+    --main-hover: hsl(18, 73.14999999999999%, 40%);
+    --tab-hover: hsl(18, 81.7%, 32.800000000000004%);
+    --main-active: hsl(18, 80.85000000000001%, 32.5%);
+    --tab-active: hsl(18, 90.3%, 26.650000000000002%);
+    --outline: hsl(18, 100%, 24.599999999999998%);
+}
+
+.grid-icon[color-theme="textarea"] {
+    --outline:#de1b1b;
+    --main: rgb(219 233 255);
+    --tab: rgb(179, 209, 255);
+    --main-hover: rgb(211, 228, 255);
+    --tab-hover: rgb(156, 195, 255);
+    --main-active: rgb(203, 223, 255);
+    --tab-active: rgb(131, 180, 255);
+    --tab-color: var(--tab);
+    --main-color: var(--main);
+}
