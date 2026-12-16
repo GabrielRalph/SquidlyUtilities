@@ -1,4 +1,4 @@
-import { SvgPlus } from "../../SvgPlus/4.js";
+import { SvgPlus } from "../SvgPlus/4.js";
 import { AccessEvent } from "../access-buttons.js";
 import { GridLayout } from "../GridLayout/grid-icons.js";
 import { YouTubePlayer } from "./youtube.js";

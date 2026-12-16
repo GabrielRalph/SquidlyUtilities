@@ -1,4 +1,4 @@
-import { SvgPlus, Vector } from "../../SvgPlus/4.js";
+import { SvgPlus, Vector } from "../SvgPlus/4.js";
 
 /**
  * Given the points of a polygon and a maximum corner radius, 

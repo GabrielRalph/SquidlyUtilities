@@ -1,4 +1,4 @@
-import { SvgPlus } from "../../SvgPlus/4.js";
+import { SvgPlus } from "../SvgPlus/4.js";
 const SOURCE_DOC = `
 <!DOCTYPE html>
 <html>

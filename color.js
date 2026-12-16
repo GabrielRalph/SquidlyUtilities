@@ -227,5 +227,4 @@ class Color {
     }
 }
 
-
 export { Color };

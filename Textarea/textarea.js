@@ -1,4 +1,4 @@
-import { SvgPlus } from "../../SvgPlus/4.js";
+import { SvgPlus } from "../SvgPlus/4.js";
 
 /**
  * Splits a sing word into multiple lines if it exceeds the max width.

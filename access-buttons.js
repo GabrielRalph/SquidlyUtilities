@@ -1,4 +1,4 @@
-import { SvgPlus, Vector } from "../../SvgPlus/4.js";
+import { SvgPlus, Vector } from "../SvgPlus/4.js";
 import { loadUtterances, speak } from "../text2speach-proxy.js";
 
 const DEBUG = () => void(0);
