@@ -828,7 +828,7 @@ class OBManifest extends DataClass {
      * The open-board-set format version, which should be 
      * "open-board-set-0.1" for this version of the manifest.
      * @type {string} */
-    format = "open-board-set-0.1";
+    format = "open-board-0.1";
 }   
 
 export { OBBoard, OBAction, OBButton, OBImage, OBSymbol, OBLoadBoard, OBManifest };

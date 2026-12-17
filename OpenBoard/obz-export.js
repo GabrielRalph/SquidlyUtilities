@@ -1,14 +1,15 @@
-import { zip } from "../zip.js";
+import { zip, strToU8 } from "../zip.js";
 import { OBBoard, OBManifest } from "./openboard.js";
 
 
 /**
  * @param {OBBoard[]} boards 
- * @returns {Object}
+ * @param {string} [rootID] id of the root board, defaults to the first board
+ * @returns {Promise<Uint8Array>} the .obz file contents
  */
-async function createOBZ(boards) {
+async function createOBZ(boards, rootID) {
     const manifest = OBManifest.make({
-        root: boards[0].id,
+        root: rootID || boards[0].id,
         paths: {
             boards: Object.fromEntries(
                 boards.map(b => [b.id, `boards/${b.id}.obf`])
@@ -16,14 +17,18 @@ async function createOBZ(boards) {
         }
     })
 
-    // create files array
-    const files = boards.map(b => [
-        `boards/${b.id}.obf`, JSON.stringify(b.toJSON())
-    ]);
-    files.push(["manifest.json", JSON.stringify(manifest)]);
+    console.log("creating OBZ with", boards.length, "boards")
 
-    // zip files
-    const obz = await zip(files);
+    // fflate expects { "path/name": Uint8Array }; any other value is treated as a folder
+    const files = Object.fromEntries(boards.map(b => [
+        `boards/${b.id}.obf`, strToU8(JSON.stringify(b))
+    ]));
+    files["manifest.json"] = strToU8(JSON.stringify(manifest));
 
-    return obz;
+    return new Promise((resolve, reject) =>
+        zip(files, (err, data) => err ? reject(err) : resolve(data))
+    );
 }
+
+
+export { createOBZ };
