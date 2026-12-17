@@ -1,4 +1,4 @@
-import { Vector } from "../../SvgPlus/4.js";
+import { Vector } from "../SvgPlus/4.js";
 
 const F45RAD = 1 / Math.tan( 3 * Math.PI / 8 );
 

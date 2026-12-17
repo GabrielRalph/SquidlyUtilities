@@ -1,7 +1,7 @@
-import "./BGImage/bg-img.js";
-import { Icon } from "./Icons/icons.js";
-import { SvgPlus, Vector } from "../SvgPlus/4.js";
 import CARD_RENDERERS from "./card-renderers.js";
+import { SvgPlus, Vector } from "../SvgPlus/4.js";
+import { Icon } from "../Icons/icons.js";
+import "../BGImage/bg-img.js";
 
 /**
  * @typedef {keyof typeof CARD_RENDERERS} CardType
