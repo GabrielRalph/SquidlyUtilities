@@ -1,90 +1,5 @@
 import { SvgPlus } from "../SvgPlus/4.js";
-
-/**
- * Splits a sing word into multiple lines if it exceeds the max width.
- * This is used to split long words that cannot fit in the text area, 
- * such as "supercalifragilisticexpialidocious".
- * @param {string} word the word to split
- * @param {number} maxWidth the maximum width of a line
- * @param {CanvasRenderingContext2D} ctx the canvas context used to measure text width
- * @returns {string[]} an array of lines that form the word,
- *  split at appropriate points to fit within the max width.
- */
-function splitWord(word, maxWidth, ctx) {
-    const letters = [...word];
-    const lines = [];
-    let currentLine = "";
-    for (let i = 0; i < letters.length; i++) {
-        const testLine = currentLine + letters[i];
-        const width = ctx.measureText(testLine).width;
-        if (width > maxWidth) {
-            if (currentLine) {
-                lines.push(currentLine);
-                currentLine = letters[i];
-            }
-        } else {
-            currentLine = testLine;
-        }
-    }
-    if (currentLine) {
-        lines.push(currentLine);
-    }
-    return lines;
-}
-
-/**
- * Wrap text breaks text into multiple lines, follwing the same 
- * wrapping algorithm as a text are. 
- * Text is initially split into lines by "\n".
- * If a line exceeds the max width it is split at 
- * the last space character that allows the line 
- * to fit within the max width. If there is no space character, 
- * i.e. a single word exceeds the max width, 
- * the word is split using the splitWord function.
- * 
- * @param {string} text the text to wrap
- * @param {number} maxWidth the maximum width of a line
- * @param {CanvasRenderingContext2D} ctx the canvas context used to measure text width
- * @returns {string[]} an array of lines that fit within the max width
- */
-function wrapText(text, maxWidth, ctx) {
-    const lines = [];
-    const width = ctx.measureText(text).width;
-
-    if (width <= maxWidth) {
-        lines.push(text);
-    } else {
-        let current = "";
-        let words = text.split(" ");
-    
-        let i = 0;
-        while (i < words.length) {
-            const nextWord = words[i];
-            const test = current + (current ? " " : "") + nextWord;
-            const width = ctx.measureText(test).width;
-            if (width > maxWidth) {
-                if (current) {
-                    lines.push(current);
-                    current = "";
-                } else {
-                    splitWord(nextWord, maxWidth, ctx).forEach(line => lines.push(line));
-                    current = lines.pop();
-                    i++;
-                }
-            } else {
-                current = test;
-                i ++;
-            }
-        }
-    
-        if (current) {
-            lines.push(current);
-        }
-    }
-
-    return lines
-}
-
+import { wrapText, wrapTextRanges } from "./wrap-text-new.js";
 
 class AccessTextarea extends SvgPlus {
     #tempCaret = 0;
@@ -293,12 +208,11 @@ class AccessTextarea extends SvgPlus {
         let yPos = this._lastLineCount - 1;
         let newYPos = Math.max(0, Math.min(this._wrapedLines.length - 1, yPos + dir));
         let newLine = this._wrapedLines[newYPos];
-        let newXPos = Math.min(newLine.length, xPos);
-        let charCount = 0;
-        for (let i = 0; i < newYPos; i++) {
-            charCount += this._wrapedLines[i].length + 1;
-        }
-        this.caret = charCount + newXPos;
+        // On a soft wrapped line the end index is also the start of the next line,
+        // so the furthest the caret can go while staying on this line is end - 1.
+        let maxX = newLine.end - newLine.start - (newLine.soft ? 1 : 0);
+        let newXPos = Math.max(0, Math.min(maxX, xPos));
+        this.caret = newLine.start + newXPos;
     }
 
     /**
@@ -374,11 +288,25 @@ class AccessTextarea extends SvgPlus {
         const text = this.textArea.value;
         let compStyles = null;
         if (text !== this._lastText || force) {
-            let lines = text.split("\n");
             compStyles = getComputedStyle(this.textArea);
             const font = compStyles.font;
             this.ctx.font = font;
-            let wrappedLines = lines.flatMap(l => wrapText(l, this.textArea.clientWidth, this.ctx));
+            const maxWidth = this.textArea.clientWidth;
+
+            // Wrap each paragraph, converting the ranges to indices in the full text.
+            // Lines are stored as {start, end, soft} where soft is true if the line
+            // was wrapped (i.e. not ended by a "\n" or the end of the text).
+            const wrappedLines = [];
+            let offset = 0;
+            for (const paragraph of text.split("\n")) {
+                const ranges = wrapTextRanges(paragraph, maxWidth, this.ctx);
+                ranges.forEach(({start, end}, i) => wrappedLines.push({
+                    start: offset + start,
+                    end: offset + end,
+                    soft: i < ranges.length - 1,
+                }));
+                offset += paragraph.length + 1;
+            }
             this._wrapedLines = wrappedLines;
             this._lastText = text;
         }
@@ -390,24 +318,24 @@ class AccessTextarea extends SvgPlus {
         }
         this._lastCaret = caret;
 
-        let charCount = 0;
-        let lineCount = 1;
-        let subString = "";
-        for (let line of this._wrapedLines) {
-            if (charCount + line.length >= caret) {
-                subString = line.substring(0, caret - charCount);
-                break;
-            }
-            lineCount++;
-            charCount += line.length + 1;
+        // The caret is on the last line that starts at or before it. When the caret
+        // sits exactly on a soft wrap, this puts it at the start of the next line,
+        // matching the browser.
+        let lineIndex = 0;
+        while (lineIndex + 1 < this._wrapedLines.length && this._wrapedLines[lineIndex + 1].start <= caret) {
+            lineIndex++;
         }
+        const caretLine = this._wrapedLines[lineIndex];
+        const lineCount = lineIndex + 1;
+        const subString = text.slice(caretLine.start, Math.min(caret, caretLine.end));
 
-        
+
         if (subString !== this._lastSubString || force) {
             let x = 0;
             if (subString !== "") {
                 const res = this.ctx.measureText(subString);
-                x = res.width;
+                // Trailing spaces hang past the edge of the line, keep the caret inside.
+                x = Math.min(res.width, this.textArea.clientWidth);
             }
             this.styles = {
                 "--caret-x": x + "px",
@@ -444,4 +372,4 @@ class AccessTextarea extends SvgPlus {
 }
 
 
-export { AccessTextarea, wrapText, splitWord };
+export { AccessTextarea, wrapText, wrapTextRanges };

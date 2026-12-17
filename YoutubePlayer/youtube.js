@@ -95,7 +95,6 @@ class YouTubePlayerBASE extends SvgPlus {
 
     #onMessage({source, data}) {
         if (source === this.#frame.contentWindow && data?.__yt) {
-            // console.log("message", source, data)
             switch (data.type) {
                 case "loaded": {
                     this.#resolveReady(); 

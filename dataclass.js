@@ -1,4 +1,4 @@
-import { isEqual, findFirstDifference, array2D } from "./shared.js";
+import { isEqual, findFirstDifference } from "./shared.js";
  
 class DataClass {
     /**
@@ -79,4 +79,4 @@ class DataClass {
 }
 
 
-export { DataClass, loadFile, array2D, findFirstDifference };
+export { DataClass };

@@ -1,5 +1,6 @@
-const DEBUG = false;
-
+const DEBUG = typeof window !== "undefined" 
+    ? new URLSearchParams(window.location.search).has("debug")
+    : process?.env?.DEBUG
 
 class Debugger {
     constructor(name, style = "background: #b43113; color: white; padding: 5px; border-radius: 5px;") {
@@ -26,7 +27,7 @@ class Debugger {
 
     logStart(mode, info, ...args) {
         if (this.isLogOn) {
-            console.groupCollapsed(`%c${this.name}: ${mode}`, this.style, info);
+            console.groupCollapsed(`%c${this.name}: ${mode}`, this.style, info ?? "");
             if (args.length > 0) {
                 console.log(...args);
             }

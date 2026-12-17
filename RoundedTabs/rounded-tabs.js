@@ -170,4 +170,4 @@ class RoundedTabs extends SvgPlus {
     }
 }
 
-export { RoundedTabs };
+export { RoundedTabs, roundedPolygon };

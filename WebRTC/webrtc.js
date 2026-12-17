@@ -1,5 +1,5 @@
 import { EventManager } from "../event-manager.js";
-import { RTCSignaler } from "../rtc-signaler.js";
+import { RTCSignaler } from "./rtc-signaler.js";
 import { WebRTCConnectionInstance } from "./webrtc-connection-instance.js";
 
 const GetTrackMethods = {

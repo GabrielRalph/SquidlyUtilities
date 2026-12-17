@@ -1,5 +1,6 @@
-import { Color } from "../Utilities/color.js";
-import { DataClass, array2D } from "../dataclass.js";
+import { Color } from "../color.js";
+import { DataClass } from "../dataclass.js";
+import { array2D } from "../shared.js";
 
 /**
  * @typedef {[number, number]} Range
