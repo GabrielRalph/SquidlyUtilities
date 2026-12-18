@@ -45,13 +45,20 @@ notification-slot > div {
 }
 
 notification-message {
+    --main-color: var(--color-danger);
+    --hover-color: var(--color-danger-hover);
+    --contrast-color: white;
+
+
+    background-color: #0008;
+    backdrop-filter: blur(5px);
+
     display: block;
-    margin-bottom: var(--notification-margin);
     padding: 0.5em;
-    background-color: var(--color-danger);
+    margin-bottom: var(--notification-margin);
     color: white;
     border-radius: 0.5em;
-    border: 2px solid var(--color-danger-hover);
+    border: 1px solid #fff4;
     white-space: pre;
     pointer-events: all;
     transform: translateX(calc(100% + var(--notification-margin) + 4px));
@@ -85,17 +92,18 @@ notification-message b {
     color: inherit;
 }
 notification-message[type='success'] {
-    background-color: var(--color-success);
-    border-color: var(--color-success-hover);
-    color: var(--color-success-text);
+    --main-color: var(--color-success);
+    --hover-color: var(--color-success-hover);
+    --contrast-color: var(--color-success-text);
 }
 notification-message[type='warning'] {
-    background-color: var(--color-warning);
-    border-color: var(--color-warning-hover);
-    color: var(--color-warning-text);
+    --main-color: var(--color-warning);
+    --hover-color: var(--color-warning-hover);
+    --contrast-color: var(--color-warning-text);
+    
 }
 notification-message[type='error'] {
-    background-color: var(--color-error);
-    border-color: var(--color-error-hover);
-    color: white;
+    --main-color: var(--color-error);
+    --hover-color: var(--color-error-hover);
+    --contrast-color: var(--color-error-text);
 }
