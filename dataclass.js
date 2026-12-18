@@ -3,10 +3,10 @@ import { isEqual, findFirstDifference } from "./shared.js";
 class DataClass {
     /**
      * Creates an instance of the class and populates its properties based on the provided arguments object.
-    * @template {DataClass} T
-    * @this {new() => T}
-    * @param {Partial<T>} argsObject
-    * @returns {T}
+     * @template {typeof DataClass} T
+     * @this {T}
+     * @param {Partial<InstanceType<T>>} argsObject
+     * @returns {InstanceType<T>}
     */
     static make(argsObject) {
         const instance = new this();
@@ -32,16 +32,20 @@ class DataClass {
     }
 
 
-
+    /**
+     * Turns this Dataclass instance, into a plain object
+     * @returns {Partial<this>}
+     */
     toJSON() {
         let json = {}
-        let blank = new this.constructor();
+        let thisT = this.constructor;
+        let blank = new thisT();
         for (let key in this) {
             let value = this[key];
             if (!(value instanceof Function)) {
                 let defaultValue = DataClass.toJSON(blank[key]);
                 value = DataClass.toJSON(value);
-                if (defaultValue === undefined || !isEqual(value, defaultValue)) {
+                if (defaultValue === undefined || thisT[key+ "_alwaysInclude"] || !isEqual(value, defaultValue)) {
                     json[key] = value;
                 }
             }
@@ -49,6 +53,11 @@ class DataClass {
         return json;
     }
 
+    /**
+     * Turns a DataClass into a plain object
+     * @param {DataClass} object
+     * @returns {Partial<object>}
+    */
     static toJSON(object) {
         if (object instanceof DataClass) {
             return object.toJSON();

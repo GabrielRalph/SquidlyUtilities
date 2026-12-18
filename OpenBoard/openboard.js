@@ -580,7 +580,7 @@ class OBGrid extends DataClass {
 }
 
 /**
- * @template {OBButton} ButtonClass
+ * @template {OBButton} [ButtonClass = OBButton]
  */
 class OBBoard extends OpenBoardObject {
     /** 
@@ -593,6 +593,7 @@ class OBBoard extends OpenBoardObject {
      * The openboard format version.
      * @type {string} */
     format = "open-board-0.1";  
+    static format_alwaysInclude() { }
     
     /** 
      * The name of the board, which can be displayed in the UI.
@@ -616,24 +617,27 @@ class OBBoard extends OpenBoardObject {
      * The locale of the board, which can be used for 
      * language-specific processing or display.
      * @type {string} */
-    locale = "en";              
+    locale = "en"; 
+    static locale_alwaysInclude() {}      
+
     
     /**
      * The list of buttons on the board, 
      * where each button is an instance of OBButton.
      *  @type {ButtonClass[]} */
-    buttons = [];      
+    buttons = [];    
     static buttons_parser(value) { 
         let buttons = []
         if (value) {
             if (!Array.isArray(value)) {
                 throw new Error("Buttons must be an array not " + typeof value);
             } else {
-                buttons = value.map(b => OBButton.make(b)).filter(b => b.hidden === false);
+                buttons = value.map(b => this.ButtonClass.make(b)).filter(b => b.hidden === false);
             }
         }
         return buttons
-    }         
+    }   
+    static buttons_alwaysInclude() {}   
     
     /** 
      * The list of images used on the board, 
@@ -762,10 +766,10 @@ class OBBoard extends OpenBoardObject {
      * @param {number} rows
      * @param {number} columns
      * @param {string} id - Optional ID for the new board. If not provided, a new ID will be generated.
-     * @returns {OBBoardEditable}
+     * @returns {OBBoard}
      */
-    static makeEmptyBoard(rows, columns, id = OBButton.newID()) {
-        const buttons = new Array(rows * columns).fill(0).map(() => OBButton.makeEmptyButton());
+    static makeEmptyBoard(rows, columns, id = this.ButtonClass.newID()) {
+        const buttons = new Array(rows * columns).fill(0).map(() => this.ButtonClass.makeEmptyButton());
         const order = array2D(rows, columns, (r,c) => buttons[r * columns + c].id);
         return this.make({
             id: id,
@@ -775,14 +779,8 @@ class OBBoard extends OpenBoardObject {
         });
     }
 
-
-    static async load(url, onprogress = () => {}) {
-        let data = await loadFile(url, "json", onprogress);
-        if (data.board) {
-            data = data.board;
-        }
-        return this.make(data);
-    }
+    /** @returns {typeof ButtonClass} */
+    static get ButtonClass() { return OBButton; }
 }
 
 
@@ -813,6 +811,7 @@ class OBManifest extends DataClass {
      * @type {string} */
     root;
 
+   
     /** 
      * The paths to the boards, images, and sounds used in the board set,
      * where each path is a string that can be relative to the manifest URL.
@@ -829,6 +828,36 @@ class OBManifest extends DataClass {
      * "open-board-set-0.1" for this version of the manifest.
      * @type {string} */
     format = "open-board-0.1";
+    static format_alwaysInclude() {}
+
+
+     /**
+     * Returns the root board ID if available.
+     * Returns undefined if not found.
+     * @returns {string|undefined}
+     */
+    get rootID() {
+        console.log("root", this.root)
+        if (Object.hasOwn(this.paths.boards, this.root)) return this.root;
+        return Object.hasOwn(this.path2boardID, this.root) ? this.path2boardID[this.root] : undefined;
+    }
+
+
+    validate() {
+        const path2boardID = {};
+        if (this.paths?.boards) {
+            for (const id in this.paths.boards) {
+                const path = this.paths.boards[id];
+                if (Object.hasOwn(path2boardID, path)) {
+                    console.warn("Duplicate path", path);
+                } else {
+                    path2boardID[path] = id;
+                }
+            }
+        }
+        console.log("paths", path2boardID)
+        this.path2boardID = path2boardID;
+    }
 }   
 
 export { OBBoard, OBAction, OBButton, OBImage, OBSymbol, OBLoadBoard, OBManifest };

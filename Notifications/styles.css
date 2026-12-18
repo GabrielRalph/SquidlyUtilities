@@ -1,0 +1,101 @@
+:root, :host {
+    --color-danger: #8f53c9;
+    --color-danger-hover: #843ac9;
+    --color-success-hover: #05db94;
+    --color-success: #41f1b6;
+    --color-success-text: #006240;
+    --color-warning: #ffbb55;
+    --color-warning-hover: #ffb34d;
+    --color-warning-text: #6f4c00;
+    --color-error: #ff4d4d;
+    --color-error-hover: #ff0000;
+
+    --notification-margin: 10px;
+    --notification-slide-duration: 0.4s;
+    --notification-collapse-duration: 0.3s;
+    --notification-easing: cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+notifications-list {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-top: var(--notification-margin);
+    pointer-events: none;
+}
+
+/* Each slot animates its height between 0 and the notification's height
+   using grid rows (0fr <-> 1fr), so the list collapses smoothly. */
+notification-slot {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--notification-collapse-duration) var(--notification-easing);
+}
+
+/* Clipping wrapper: hides the message while collapsed. The right padding lives
+   here (not on the list) so the clip edge is the edge of the screen. */
+notification-slot > div {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 var(--notification-margin) 0 var(--notification-margin);
+}
+
+notification-message {
+    display: block;
+    margin-bottom: var(--notification-margin);
+    padding: 0.5em;
+    background-color: var(--color-danger);
+    color: white;
+    border-radius: 0.5em;
+    border: 2px solid var(--color-danger-hover);
+    white-space: pre;
+    pointer-events: all;
+    transform: translateX(calc(100% + var(--notification-margin) + 4px));
+    transition:
+        transform var(--notification-slide-duration) var(--notification-easing),
+        background-color 0.3s, border-color 0.3s, color 0.3s;
+}
+
+/* Opening: expand first, then slide in. */
+notification-slot[state="open"] {
+    grid-template-rows: 1fr;
+}
+notification-slot[state="open"] notification-message {
+    transform: translateX(0);
+    transition-delay: var(--notification-collapse-duration), 0s, 0s, 0s;
+}
+
+/* Closing: slide out first, then collapse. */
+notification-slot[state="closed"] {
+    transition-delay: var(--notification-slide-duration);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root, :host {
+        --notification-slide-duration: 0s;
+        --notification-collapse-duration: 0s;
+    }
+}
+
+notification-message b {
+    color: inherit;
+}
+notification-message[type='success'] {
+    background-color: var(--color-success);
+    border-color: var(--color-success-hover);
+    color: var(--color-success-text);
+}
+notification-message[type='warning'] {
+    background-color: var(--color-warning);
+    border-color: var(--color-warning-hover);
+    color: var(--color-warning-text);
+}
+notification-message[type='error'] {
+    background-color: var(--color-error);
+    border-color: var(--color-error-hover);
+    color: white;
+}
