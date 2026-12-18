@@ -39,7 +39,6 @@ async function createOBZ(boards, rootID) {
         }
     })
 
-    console.log("creating OBZ with", boards.length, "boards")
 
     // fflate expects { "path/name": Uint8Array }; any other value is treated as a folder
     const files = Object.fromEntries(boards.map(b => {
@@ -122,7 +121,6 @@ function parseOBZ(dataBuffer) {
     }
 
     if (!manifest.rootID) {
-        console.log("no root");
         throw new OBZError("Root board not found in manifest.");
     }
 

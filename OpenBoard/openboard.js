@@ -837,7 +837,6 @@ class OBManifest extends DataClass {
      * @returns {string|undefined}
      */
     get rootID() {
-        console.log("root", this.root)
         if (Object.hasOwn(this.paths.boards, this.root)) return this.root;
         return Object.hasOwn(this.path2boardID, this.root) ? this.path2boardID[this.root] : undefined;
     }
@@ -855,7 +854,6 @@ class OBManifest extends DataClass {
                 }
             }
         }
-        console.log("paths", path2boardID)
         this.path2boardID = path2boardID;
     }
 }   
