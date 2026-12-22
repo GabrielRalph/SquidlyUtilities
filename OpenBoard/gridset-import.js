@@ -170,7 +170,35 @@ function imageSize(bytes, type) {
 /* Styles                                                              */
 /* ------------------------------------------------------------------ */
 
-const STYLE_FIELDS = ["BackColour", "TileColour", "BorderColour", "FontColour"];
+const STYLE_FIELDS = ["BackColour", "TileColour", "BorderColour", "FontColour", "FontSize"];
+
+/**
+ * Grid 3 font sizes are in points; OB font sizes are named steps. The point size
+ * that maps to "medium", and each step's size relative to medium (matching the
+ * em sizes in aac-style.css, where medium is 1.2em).
+ */
+const MEDIUM_FONT_POINTS = 18;
+const FONT_SIZE_SCALE = [
+    ["tiny", 0.84 / 1.2],
+    ["small", 1.02 / 1.2],
+    ["medium", 1],
+    ["large", 1.8 / 1.2],
+    ["huge", 3 / 1.2],
+    ["giant", 4.8 / 1.2],
+];
+
+/** Maps a Grid 3 point size to the nearest OB font size (compared as ratios), or null. */
+function gridFontSize(value) {
+    const points = parseFloat(value);
+    if (!(points > 0)) return null;
+    const ratio = Math.log(points / MEDIUM_FONT_POINTS);
+    let best = null;
+    for (const [name, scale] of FONT_SIZE_SCALE) {
+        const d = Math.abs(Math.log(scale) - ratio);
+        if (!best || d < best[1]) best = [name, d];
+    }
+    return best[0];
+}
 
 function readStyleFields(styleEl) {
     const fields = {};
@@ -208,28 +236,62 @@ function commandParam(command, key) {
 }
 
 /**
+ * Whether a grid closes itself after a cell is selected: a grid-level
+ * <Commands> with Jump.ToggleSelfClosing set to "On".
+ */
+function isSelfClosing(gridRoot) {
+    return children(child(gridRoot, "Commands"), "Command").some(c =>
+        c.getAttribute("ID") === "Jump.ToggleSelfClosing" &&
+        textOf(commandParam(c, "action")) === "On");
+}
+
+/**
  * Converts a cell's <Commands> into OB actions. Commands with no equivalent are skipped.
- * @returns {{actions: string[], jumpTo: ?string, vocalization: ?string, recognised: boolean}}
+ *
+ * `keepsGridOpen` is true when, in a self-closing grid, selecting the cell would not
+ * close the grid: it navigates itself, has Jump.PreventSelfClosing, or changes the
+ * self-closing state (e.g. "stay here").
+ * @returns {{actions: string[], jumpTo: ?string, vocalization: ?string, keepsGridOpen: boolean}}
  */
 function readCommands(content) {
-    const result = { actions: [], jumpTo: null, vocalization: null, recognised: false };
+    const result = { actions: [], jumpTo: null, vocalization: null, keepsGridOpen: false };
+    let stayHere = false;
     for (const command of children(path(content, "Commands"), "Command")) {
         const id = command.getAttribute("ID");
         switch (id) {
             case "Jump.To":
                 result.jumpTo = textOf(commandParam(command, "grid"));
+                result.keepsGridOpen = true;
                 break;
             case "Jump.Back":
                 result.actions.push(":back");
+                result.keepsGridOpen = true;
                 break;
             case "Jump.Home":
                 result.actions.push(":home");
+                result.keepsGridOpen = true;
                 break;
+            case "Jump.PreventSelfClosing":
+                result.keepsGridOpen = true;
+                break;
+            case "Jump.ToggleSelfClosing": {
+                // "stay here": turns off self-closing for this grid, i.e. hold this page
+                // so that :return comes back here. Alongside Jump.To it only affects the
+                // target grid, which the jump handles.
+                const action = textOf(commandParam(command, "action"));
+                if (action === "Toggle" || action === "Off") stayHere = true;
+                result.keepsGridOpen = true;
+                break;
+            }
             case "Action.InsertText": {
                 const text = richTextOf(commandParam(command, "text"));
                 result.actions.push("&" + (text || ""));
                 break;
             }
+            case "Action.InsertCellText":
+                // Inserts the cell's caption, which is what an empty insert_text does.
+                result.actions.push("&");
+                break;
             case "Action.Letter": {
                 const letter = textOf(commandParam(command, "letter"));
                 if (letter) result.actions.push("+" + letter);
@@ -257,10 +319,12 @@ function readCommands(content) {
                 break;
             }
             default:
-                continue;
+                break;
         }
-        result.recognised = true;
     }
+    // AACBoard runs a button's actions after following its load_board, so a hold
+    // alongside a jump would hold the target page instead of this one.
+    if (stayHere && !result.jumpTo) result.actions.push(":hold_page");
     return result;
 }
 
@@ -444,8 +508,15 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
     const buttons = [];
     const images = [];
 
-    const addImage = (id, fileName) => {
-        const key = fileKeys.find(k => k.toLowerCase() === (folderPrefix + fileName).toLowerCase());
+    const addImage = (id, fileName, x, y) => {
+        // Grid 3 stores a cell's own image in a file named after the cell, and <Image>
+        // holds only the rest of the name: ".png" means "X-Y.png", "-0-text-0.jpeg"
+        // means "X-Y-0-text-0.jpeg". Anything else is a plain file name.
+        if (fileName.startsWith(".") || fileName.startsWith("-")) {
+            fileName = `${x}-${y}${fileName}`;
+        }
+        const wanted = (folderPrefix + fileName).toLowerCase();
+        const key = fileKeys.find(k => k.toLowerCase() === wanted);
         if (!key) return null;
         const type = IMAGE_TYPES[key.split(".").pop().toLowerCase()];
         if (!type) return null;
@@ -460,6 +531,8 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
         });
         return id;
     };
+
+    const selfClosing = isSelfClosing(root);
 
     // Word list items fill the word-list auto-content cells, in reading order.
     const wordList = children(path(root, "WordList", "Items"), "WordListItem");
@@ -477,7 +550,8 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
         const style = cellStyle(content, styles);
         let label = textOf(path(content, "CaptionAndImage", "Caption"));
         let imageFile = textOf(path(content, "CaptionAndImage", "Image"));
-        let { actions, jumpTo, vocalization, recognised } = readCommands(content);
+        let { actions, jumpTo, vocalization, keepsGridOpen } = readCommands(content);
+        const hasCommands = children(child(content, "Commands"), "Command").length > 0;
 
         const contentType = textOf(child(content, "ContentType"));
         if (contentType === "AutoContent") {
@@ -487,12 +561,24 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
             label = richTextOf(child(item, "Text"));
             imageFile = textOf(child(item, "Image")) || imageFile;
             actions = ["&"];
-            recognised = true;
+        } else if (contentType) {
+            // Workspace (Grid 3's own message bar) and other special cells: the AAC
+            // viewer has its own message bar, so these aren't converted.
+            continue;
+        } else if (!label && !imageFile && !hasCommands) {
+            // Grid 3 doesn't draw cells with no caption, image or commands, even if
+            // they have a style, so leave the space empty.
+            continue;
+        } else if (!hasCommands && label) {
+            // Python reference treats a captioned cell with no commands as a speak button.
+            // Cells whose commands we can't map (e.g. Settings.Rest*) are left without actions.
+            actions.push("&");
         }
 
-        // Python reference treats a captioned cell with no commands as a speak button.
-        if (!recognised && label) {
-            actions.push("&");
+        // In a self-closing grid, selecting a cell that does something returns
+        // to the previous page, unless the cell keeps the grid open.
+        if (selfClosing && !keepsGridOpen && (actions.length > 0 || vocalization)) {
+            actions.push(":return");
         }
 
         let load_board = null;
@@ -509,7 +595,7 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
         // references such as "[widgit]..." aren't in the file, so they are skipped.
         let image_id = null;
         if (imageFile && !imageFile.startsWith("[")) {
-            image_id = addImage(`img_${x}_${y}`, imageFile);
+            image_id = addImage(`img_${x}_${y}`, imageFile, x, y);
         }
 
         const button = OBButton.make({
@@ -522,7 +608,11 @@ function buildBoard(grid, { files, fileKeys, styles, locale, findGrid }) {
             background_color: gridColour(style.BackColour) || gridColour(style.TileColour),
             border_color: gridColour(style.BorderColour),
             text_color: gridColour(style.FontColour),
+            font_size: gridFontSize(style.FontSize) ?? "medium",
             card_type: load_board ? "folder" : null,
+            // Grid 3 marks jump cells with a corner triangle in the border colour;
+            // the folder tab plays that role here.
+            feature_color: load_board ? gridColour(style.BorderColour) : null,
         });
         if (button.hidden) continue;
         buttons.push(button);
