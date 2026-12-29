@@ -261,6 +261,14 @@ grid-layout[scale-font] {
 }
 
 /* Active state */
+
+/* The scale is eased so that a gap between :active ending
+   and [active] being set (on click) isn't seen as a jump. */
+.grid-icon .card-icon,
+.grid-icon .content {
+    transition: transform 0.1s ease-out;
+}
+
 .grid-icon:not([i-disable-active]):active .card-icon,
 .grid-icon:not([i-disable-active]):active .content,
 .grid-icon:not([i-disable-active])[active] .card-icon,

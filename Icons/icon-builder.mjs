@@ -222,4 +222,4 @@ async function buildIconCSSLibraries() {
     }));
 }
 
-export {buildIconCSSLibraries}
+export {buildIconCSSLibraries, createIconCSS}

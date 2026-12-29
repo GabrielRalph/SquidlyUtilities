@@ -1,0 +1,66 @@
+[shadow] > grid-layout {
+    padding: var(--_grid-layout-gap);
+}
+
+grid-layout {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+access-textarea {
+    --caret-color: #9b0000;
+    pointer-events: none;
+    font-size: 1.6em;
+    height: 100%;
+    width: 100%;
+}
+access-textarea textarea {
+    overflow: hidden;
+}
+
+
+.grid-icon[color-theme="action"] {
+    font-size: 2em;
+}
+
+
+.grid-icon[label-at-bottom="true"] .content,
+.grid-icon[card="folder"][label-at-bottom="true"] .content {
+    padding-bottom: calc( 2 * var(--_cpad-top));
+}
+
+.grid-icon .outline {
+    stroke-linecap: round;
+}
+
+.grid-icon .content .display-value {
+    width: 100%;
+}
+
+.grid-icon[bold] .content .display-value { font-weight: bold; }
+.grid-icon[italic] .content .display-value { font-style: italic; }
+.grid-icon[font-size="giant"] .content .display-value{ font-size: 4.8em; }
+.grid-icon[font-size="huge"] .content .display-value{ font-size: 3em; }
+.grid-icon[font-size="large"] .content .display-value{ font-size: 1.8em; }
+.grid-icon[font-size="small"] .content .display-value{ font-size: 1.02em; }
+.grid-icon[font-size="tiny"] .content .display-value{ font-size: 0.84em; }
+
+
+
+aac-board-contents aac-youtube-player {
+    position: absolute;
+    inset: 0;
+    padding: 5vh 5vw;
+    display: flex;
+    backdrop-filter: blur(5px);
+
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease-in-out opacity;
+}
+
+aac-board-contents aac-youtube-player[open] {
+    opacity: 1;
+    pointer-events: all;
+}

@@ -112,7 +112,7 @@ class AccessButtonsLookupTable {
         let {lookup} = this;
         if (typeof group === "undefined") group = element.group;
         if (group in lookup) {
-            lookup[group] = lookup[group].filter(el => el !== this);
+            lookup[group] = lookup[group].filter(el => el !== element);
         }
     }
 
@@ -364,8 +364,12 @@ class AccessButtonRoot extends HTMLElement {
     }
 
     activeAnimation(){
+        // Restart the timer if already active, otherwise the timer from
+        // the previous click would end this animation early.
+        const data = $.get(this);
+        clearTimeout(data.activeTimeout);
         this.toggleAttribute("active", true);
-        setTimeout(() => {
+        data.activeTimeout = setTimeout(() => {
             this.toggleAttribute("active", false);
         }, 200);
     }

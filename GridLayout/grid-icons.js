@@ -542,20 +542,30 @@ class GridLayout extends SvgPlus {
      * @returns {ItemType} The added item.
      */
     add(item, ...posArgs) {
-        let [row, col, rowEnd, colEnd] = parseCellPosition(...posArgs);
-
         this.#forceResize();
-        if (SvgPlus.is(item, SvgPlus) && row !== null) {
-            item.styles = {
-                "grid-row-start": row + 1,
-                "grid-column-start": col + 1,
-                "grid-row-end": rowEnd + 1,
-                "grid-column-end": colEnd + 1
-            };
+        if (this.setItemPosition(item, ...posArgs)) {
             this.appendChild(item);
         }
 
         return item;
+    }
+
+    /**
+     * Sets the row and column of an item without adding it to the grid.
+     * @param {SvgPlus} item
+     * @param {PositionArgs} posArgs - The position arguments, same as in add().
+     * @returns {boolean} false if the item or position is not valid.
+     */
+    setItemPosition(item, ...posArgs) {
+        let [row, col, rowEnd, colEnd] = parseCellPosition(...posArgs);
+        if (!SvgPlus.is(item, SvgPlus) || row === null) return false;
+        item.styles = {
+            "grid-row-start": row + 1,
+            "grid-column-start": col + 1,
+            "grid-row-end": rowEnd + 1,
+            "grid-column-end": colEnd + 1
+        };
+        return true;
     }
 
     /** Creates a child SvgPlus element, sets its properties and appends it to itself
