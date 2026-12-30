@@ -13,6 +13,7 @@ class InputStream extends MediaStream {
     defaultVideoOptions = {
         width: { min: 320, ideal: 640, max: 1920 },
 		height: { min: 240, ideal: 480, max: 1080 },
+		frameRate: { ideal: 30, max: 30 },
 		facingMode: "user",
     }
 
@@ -35,7 +36,7 @@ class InputStream extends MediaStream {
 
     async getVideo(deviceID, options = this.defaultVideoOptions) {
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({video: {deviceId: {exact: deviceID}}, ...options});
+            const stream = await navigator.mediaDevices.getUserMedia({video: {deviceId: {exact: deviceID}, ...options}});
             const track = stream.getVideoTracks()[0]
             if (this.videoTrack) this.removeTrack(this.videoTrack)
             track.addEventListener('ended', () => {
@@ -53,7 +54,7 @@ class InputStream extends MediaStream {
 
     async getAudio(deviceID, options = this.defaultAudioOptions) {
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: {exact: deviceID}}, ...options});
+            const stream = await navigator.mediaDevices.getUserMedia({audio: {deviceId: {exact: deviceID}, ...options}});
             const track = stream.getAudioTracks()[0]
             if (this.audioTrack) this.removeTrack(this.audioTrack)
             track.addEventListener('ended', () => {
